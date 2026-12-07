@@ -707,11 +707,9 @@ export default function SwarmLayer() {
         rate: 1.1,
         items: [
           { sel: '#trajetoria .sec-title', type: 'type' },
-          { sel: '#trajetoria .timeline-item:nth-child(1)', type: 'box', dupGroup: 'tl-item' },
-          { sel: '#trajetoria .timeline-item:nth-child(2)', type: 'box', dupGroup: 'tl-item' },
-          { sel: '#trajetoria .timeline-item:nth-child(3)', type: 'box', dupGroup: 'tl-item' },
-          { sel: '#trajetoria .timeline-item:nth-child(4)', type: 'box', dupGroup: 'tl-item' },
-          { sel: '#trajetoria .timeline-item:nth-child(5)', type: 'box', dupGroup: 'tl-item' }
+          { sel: '#trajetoria .traj-hint-pill', type: 'box' },
+          { sel: '#trajetoria .traj-wheel-stage', type: 'photo', nudge: [0, 24] },
+          { sel: '#trajetoria .traj-wheel-controls', type: 'box', nudge: [18, 0] }
         ]
       },
       {
