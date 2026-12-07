@@ -5,7 +5,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { C } from '../config';
 
-function Certificados({ theme, toggleTheme }) {
+function Certificados({ theme, toggleTheme, onOpenCmdK }) {
   const { t } = useTranslation();
   const certificados = t('certificados.items', { returnObjects: true }) || [];
   const linkedinCertsUrl = `https://www.linkedin.com/in/${C.linkedinUser}/details/certifications/`;
@@ -30,7 +30,7 @@ function Certificados({ theme, toggleTheme }) {
 
   return (
     <>
-      <Header theme={theme} toggleTheme={toggleTheme} />
+      <Header theme={theme} toggleTheme={toggleTheme} onOpenCmdK={onOpenCmdK} />
       <main style={{ padding: '4rem 2rem 4rem 2rem', maxWidth: '1200px', margin: '0 auto', minHeight: '80vh' }}>
         <Link to="/" style={{ 
           display: 'inline-block', 

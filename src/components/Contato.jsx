@@ -1,14 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { C } from '../config';
 
 export default function Contato() {
   const { t } = useTranslation();
+  const [copied, setCopied] = useState(false);
+
   const encodedWaText = encodeURIComponent(t('contato.waText'));
   const linkWa = `https://wa.me/${C.whatsapp}?text=${encodedWaText}`;
   const linkGh = `https://github.com/${C.githubUser}`;
   const linkIn = `https://linkedin.com/in/${C.linkedinUser}`;
   const linkEmail = `mailto:${C.email}`;
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(C.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
 
   return (
     <section id="contato" className="contact-section fi">
@@ -21,9 +29,20 @@ export default function Contato() {
           <p>{t('contato.desc')}</p>
           
           <div className="contact-actions">
-            <a href={linkEmail} className="btn-action btn-solid">
-              {t('contato.btnEmail')}
-            </a>
+            <div className="action-row">
+              <a href={linkEmail} className="btn-action btn-solid">
+                {t('contato.btnEmail')}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="btn-action btn-outline"
+                title={C.email}
+              >
+                <i className={`fas ${copied ? 'fa-check' : 'fa-copy'}`} style={{ marginRight: '6px' }}></i>
+                {copied ? t('contato.copied') : t('contato.btnCopyEmail')}
+              </button>
+            </div>
             <a href={linkWa} target="_blank" rel="noreferrer" className="btn-action btn-outline">
               {t('contato.btnWa')}
             </a>

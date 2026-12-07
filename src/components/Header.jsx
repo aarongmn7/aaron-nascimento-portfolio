@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import './Header.css';
 import logoSvg from '../assets/logo.svg';
 
-const Header = ({ theme, toggleTheme }) => {
+const Header = ({ theme, toggleTheme, onOpenCmdK }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t, i18n } = useTranslation();
 
@@ -39,6 +39,17 @@ const Header = ({ theme, toggleTheme }) => {
       
       {/* 3. Controles da Navbar */}
       <div className="nav-controls">
+        {onOpenCmdK && (
+          <button
+            type="button"
+            className="cmdk-trigger-btn"
+            onClick={onOpenCmdK}
+            title="Command Palette (Ctrl+K)"
+          >
+            <i className="fas fa-search"></i>
+            <span>Ctrl+K</span>
+          </button>
+        )}
         
         {/* Seletor de Idioma (PT / EN 100% Funcional) */}
         <div className="lang-selector">

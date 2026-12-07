@@ -16,13 +16,15 @@ const resources = {
         contact: "Contato"
       },
       hero: {
-        title: "Construtor de Produtos <br/>& Engenheiro de Software.",
-        description: "Especialista no desenvolvimento de ecossistemas com Node.js, React, TypeScript e modelagem de bases de dados SQL. Traduzo regras de negócio complexas em sistemas escaláveis, combinando rigor técnico, arquitetura limpa e desenvolvimento assistido por IA para entregar aplicações completas de ponta a ponta.",
+        liveRemote: "100% Remoto (Seg–Sex)",
+        termPlaceholder: "digite um comando (ex: help, curl /health, stack)...",
+        title: "Engenheiro Backend <br/>& Arquitetura de APIs.",
+        description: "Desenvolvedor Backend focado em Node.js, Python (FastAPI), TypeScript e modelagem relacional em PostgreSQL. Traduzo regras de negócio críticas em APIs resilientes, filas/DLQ e sistemas escaláveis, combinando rigor de QA, Docker e desenvolvimento assistido por IA — com React como complemento ponta a ponta.",
         btnSolutions: "Ver Soluções",
         btnContact: "Fale Comigo",
         metrics: {
-          m1Title: "Full Stack",
-          m1Desc: "Node, React, TS & SQL",
+          m1Title: "Backend & APIs",
+          m1Desc: "Node.js, Python, TS & PostgreSQL",
           m2Title: "IA & Automação",
           m2Desc: "Pipelines & Agentes LLM",
           m3Title: "QA & Infra",
@@ -49,12 +51,12 @@ const resources = {
         ]
       },
       sobre: {
-        subtitle: "Desenvolvedor Full Stack | Node.js, React, TypeScript & PostgreSQL",
-        status: "Disponível para projetos & vagas remotas",
+        subtitle: "Desenvolvedor Backend Júnior | Node.js, Python, TypeScript & PostgreSQL",
+        status: "Disponível 100% Remoto (Seg–Sex) • Backend Jr",
         title: "Quem sou eu?",
-        p1: "Atuando na interseção entre a engenharia de software e a garantia de qualidade. O código mais limpo do mundo perde seu valor se a regra de negócio não funcionar. É com essa mentalidade que construo e avalio aplicações, aplicando minha base técnica no ecossistema JavaScript (Node.js, React e TypeScript) para desenvolver sistemas e projetos Fullstack do zero, sempre com foco em escalabilidade e performance.",
+        p1: "Atuando na interseção entre a engenharia de software backend e a garantia de qualidade. O código mais limpo do mundo perde seu valor se a regra de negócio falhar. É com essa mentalidade que construo APIs e sistemas resilientes do zero com Node.js, Python (FastAPI), TypeScript e PostgreSQL — integrando React quando preciso entregar a solução ponta a ponta.",
         p2: "No meu dia a dia com Qualidade de Software (QA) e suporte, atuo diretamente no mapeamento de falhas, execução de testes e validação de regras de negócio em sistemas ERP complexos. Essa vivência me treinou para antecipar bugs antes que eles cheguem em produção e a ter um olhar extremamente crítico sobre a arquitetura da aplicação.",
-        p3: "Minha Stack Principal — Front-end & Linguagens: JavaScript, TypeScript, React | Back-end & Dados: Node.js, API REST, SQL (PostgreSQL) | Infra & Qualidade: Docker, Git/GitHub, Testes Funcionais, Mapeamento de Bugs e Redes/Firewall."
+        p3: "Minha Stack Principal — Back-end & Dados: Node.js, Python (FastAPI), TypeScript, APIs REST, PostgreSQL & SQL | Infra & Qualidade: Docker, Git/GitHub, Testes Automatizados/Funcionais, QA de ERP e Redes/Firewall | Front-end (Complemento): React & JavaScript."
       },
       habilidades: {
         badge: "STACK & ENGENHARIA",
@@ -65,6 +67,54 @@ const resources = {
         track2Label: "IA, INFRAESTRUTURA, QA & REDES",
         footer: "Aberto a novas linguagens, frameworks e ferramentas conforme a necessidade estratégica de cada projeto."
       },
+      pilares: {
+        badge: "ARQUITETURA & CRITÉRIO",
+        title: "Como eu penso Backend.",
+        subtitle: "Princípios de engenharia que aplico em APIs, bancos de dados e integrações críticas.",
+        simRunning: "Executando...",
+        simReplay: "Simular novamente",
+        items: [
+          {
+            icon: "fas fa-database",
+            title: "ACID & Concorrência",
+            desc: "Valores monetários sempre em BIGINT (centavos), travamento ordenado (SELECT FOR UPDATE) contra deadlocks e Idempotency-Key contra duplicidade.",
+            tags: ["BIGINT", "SELECT FOR UPDATE", "Idempotency-Key"],
+            simLabel: "Testar Idempotência",
+            simSteps: [
+              { text: "POST /transfers [Key: tx_981a] → lock ordenado (id 12, 45)", tone: "info" },
+              { text: "201 Created • Débito/Crédito atômico (-R$ 150,00 em BIGINT)", tone: "ok" },
+              { text: "RETRY POST /transfers [Key: tx_981a] (duplicado)", tone: "warn" },
+              { text: "200 Replayed • Cache idempotente retornado (0 duplicidade)", tone: "ok" }
+            ]
+          },
+          {
+            icon: "fas fa-shield-alt",
+            title: "Resiliência & Filas",
+            desc: "Retenção preventiva de falhas em Dead-Letter Queue (DLQ), webhooks assinados com HMAC-SHA256, telemetria SSE e retry com backoff.",
+            tags: ["DLQ", "HMAC-SHA256", "SSE"],
+            simLabel: "Simular Falha ERP",
+            simSteps: [
+              { text: "POST /webhook/erp [HMAC-SHA256 ✓] → enviando lote #402", tone: "info" },
+              { text: "503 Service Unavailable • ERP destino fora do ar", tone: "err" },
+              { text: "DLQ: evento retido com backoff exponencial (tentativa 2/3)", tone: "warn" },
+              { text: "200 Reconciled • Lote processado + alerta SSE enviado", tone: "ok" }
+            ]
+          },
+          {
+            icon: "fas fa-vial",
+            title: "QA & Produção",
+            desc: "Validação estrita na borda (Zod/Pydantic), containers Docker reproduzíveis, testes de casos de borda e rastreabilidade orientada a SLA.",
+            tags: ["Docker", "Zod / Pydantic", "SLA"],
+            simLabel: "Testar Borda (422)",
+            simSteps: [
+              { text: "POST /assets { amount: -50, serial: '' }", tone: "info" },
+              { text: "Zod/Pydantic: barrado na borda antes de tocar no PostgreSQL", tone: "warn" },
+              { text: "422 Unprocessable Entity • 0 linhas afetadas no banco", tone: "ok" },
+              { text: "Log JSON gravado com X-Request-ID • SLA intacto", tone: "ok" }
+            ]
+          }
+        ]
+      },
       projetos: {
         badge: "PRODUÇÃO & ENGENHARIA",
         title: "Sistemas em Destaque",
@@ -74,20 +124,6 @@ const resources = {
         liveDemoBtn: "Acessar Live Demo ↗",
         repoBtn: "Ver Código no GitHub ↗",
         stories: [
-          {
-            id: "radar-vagas",
-            badge: "JORNAL TECH // ZERO-DEP",
-            status: "DIÁRIO 09:00 BRT",
-            indicatorColor: "#10b981",
-            title: "Radar de Vagas Remotas Tech",
-            tagline: "Boletim diário automatizado de oportunidades 100% remotas com coleta multi-fonte e scoring algorítmico.",
-            printSrc: "/radar-vagas.png",
-            printAlt: "Print da interface do Radar de Vagas Remotas Tech",
-            urlPill: "radar.aaron.dev.br",
-            techs: ["nodejs", "javascript", "git"],
-            demoLink: "https://radar.aaron.dev.br/",
-            codeLink: "https://github.com/aarongmn7/radarvagas"
-          },
           {
             id: "payledger-api",
             badge: "FINTECH BACKEND // PYTHON & FASTAPI",
@@ -101,6 +137,20 @@ const resources = {
             techs: ["python", "postgresql", "docker", "git"],
             demoLink: "",
             codeLink: "https://github.com/aarongmn7/payledger-api"
+          },
+          {
+            id: "nexus-erp-bridge",
+            badge: "ENTERPRISE INTEGRATION // SSE & DLQ",
+            status: "TOLERÂNCIA FISCAL R$ 0,01",
+            indicatorColor: "#ef4444",
+            title: "Nexus Bridge: Conciliação ERP & DLQ",
+            tagline: "Malha de integração e conciliação financeira para ERPs (TOTVS, SAP, Sankhya, Omie) com retenção preventiva de anomalias fiscais em Dead-Letter Queue e telemetria via SSE.",
+            printSrc: "/nexus.png",
+            printAlt: "Print da malha de conciliação financeira e mesa de resolução DLQ do Nexus Bridge",
+            urlPill: "github.com/aarongmn7/nexus-erp-bridge",
+            techs: ["react", "nodejs", "postgresql", "vite"],
+            demoLink: "",
+            codeLink: "https://github.com/aarongmn7/nexus-erp-bridge"
           },
           {
             id: "axon-workflow-engine",
@@ -117,18 +167,18 @@ const resources = {
             codeLink: "https://github.com/aarongmn7/axon-workflow-engine"
           },
           {
-            id: "agendaflow-saas",
-            badge: "MULTI-TENANT SAAS // LARAVEL & LIVEWIRE",
-            status: "ATOMIC BOOKING LOCK",
-            indicatorColor: "#38bdf8",
-            title: "AgendaFlow: Multi-Tenant Booking SaaS",
-            tagline: "Plataforma SaaS multi-tenant com isolamento automático por Global Scope (BelongsToTenant), gestão de quotas por plano e reservas atômicas contra double-booking.",
-            printSrc: "/agendaflow.png",
-            printAlt: "Print do painel multi-tenant e reservas atômicas do AgendaFlow SaaS",
-            urlPill: "github.com/aarongmn7/agendaflow-saas",
-            techs: ["tailwind", "vite", "git"],
-            demoLink: "",
-            codeLink: "https://github.com/aarongmn7/agendaflow-saas"
+            id: "radar-vagas",
+            badge: "JORNAL TECH // ZERO-DEP",
+            status: "DIÁRIO 09:00 BRT",
+            indicatorColor: "#10b981",
+            title: "Radar de Vagas Remotas Tech",
+            tagline: "Boletim diário automatizado de oportunidades 100% remotas com coleta multi-fonte e scoring algorítmico.",
+            printSrc: "/radar-vagas.png",
+            printAlt: "Print da interface do Radar de Vagas Remotas Tech",
+            urlPill: "radar.aaron.dev.br",
+            techs: ["nodejs", "javascript", "git"],
+            demoLink: "https://radar.aaron.dev.br/",
+            codeLink: "https://github.com/aarongmn7/radarvagas"
           },
           {
             id: "field-telemetry-pwa",
@@ -145,59 +195,95 @@ const resources = {
             codeLink: "https://github.com/aarongmn7/field-telemetry-pwa"
           },
           {
-            id: "nexus-erp-bridge",
-            badge: "ENTERPRISE INTEGRATION // SSE & DLQ",
-            status: "TOLERÂNCIA FISCAL R$ 0,01",
-            indicatorColor: "#ef4444",
-            title: "Nexus Bridge: Conciliação ERP & DLQ",
-            tagline: "Malha de integração e conciliação financeira para ERPs (TOTVS, SAP, Sankhya, Omie) com retenção preventiva de anomalias fiscais em Dead-Letter Queue e telemetria via SSE.",
-            printSrc: "/nexus.png",
-            printAlt: "Print da malha de conciliação financeira e mesa de resolução DLQ do Nexus Bridge",
-            urlPill: "github.com/aarongmn7/nexus-erp-bridge",
-            techs: ["react", "nodejs", "postgresql", "vite"],
+            id: "mini-erp-gestao-ativos",
+            badge: "ERP BACKEND // NODE.JS, ZOD & SQL",
+            status: "GESTÃO DE ATIVOS // RBAC",
+            indicatorColor: "#38bdf8",
+            title: "Mini-ERP: Gestão de Ativos & Inventário",
+            tagline: "Sistema de gestão de ativos de TI com API REST em Node.js/Express, validação estrita de contratos com Zod, queries SQL/Knex, controle de movimentações e painel operacional.",
+            printSrc: "/mini-erp.png",
+            printAlt: "Print do painel de gestão de ativos de TI do Mini-ERP",
+            urlPill: "github.com/aarongmn7/mini-erp-gestao-ativos",
+            techs: ["nodejs", "express", "postgresql", "react"],
             demoLink: "",
-            codeLink: "https://github.com/aarongmn7/nexus-erp-bridge"
+            codeLink: "https://github.com/aarongmn7/mini-erp-gestao-ativos"
           }
         ]
       },
       trajetoria: {
         title: "Trajetória Profissional & Acadêmica",
+        hint: "Roda interativa — clique nos cards ou nas setas para girar",
+        pause: "Pausar rotação",
+        play: "Retomar rotação",
         items: [
           {
-            date: "Outubro de 2026 – Atual",
-            role: "Bolsista Articulador de Projetos em IA e Desenvolvimento de Software (Programa FOCCO) — UNEMAT",
-            desc: "Atuação como Bolsista Articulador no Programa de Formação de Células Cooperativas e Solidárias (FOCCO) da UNEMAT, liderando o projeto interdisciplinar 'Do Texto ao Código com IA'. • Planejamento e condução de encontros práticos de desenvolvimento de software assistido por Inteligência Artificial, programação em pares (Pair Programming) e revisão de código coletiva (Code Review). • Integração entre estudantes de Ciência da Computação e Letras para engenharia de prompts, estruturação de documentação técnica e criação de soluções tecnológicas aplicadas ao ensino, pesquisa e extensão. • Acompanhamento de métricas de evolução técnica da equipe, mediação de conflitos, elaboração de relatórios de progresso e produção científica para o Seminário FOCCO-UNEMAT."
+            date: "Out 2026 – Atual",
+            statusType: "current",
+            statusLabel: "ATUAL",
+            tag: "LIDERANÇA & IA • SÁB 14H–17H",
+            role: "Bolsista Articulador em IA & Dev (FOCCO) — UNEMAT",
+            desc: "Liderança do projeto 'Do Texto ao Código com IA' aos sábados (Seg–Sex 100% livre). Condução de Pair Programming, Code Review e engenharia de prompts em equipe multidisciplinar."
           },
           {
-            date: "Maio de 2026 – Atual",
-            role: "Estagiário — Ephex Tecnologia",
-            desc: "Atuação híbrida em Qualidade de Software (QA) para sistema ERP e Suporte de TI & Infraestrutura Multi-Clientes (MSP). • Execução de testes funcionais manuais, validação de regras de negócio e identificação, mapeamento e documentação de bugs para o time de desenvolvimento. • Administração de Firewall, redes corporativas, suporte técnico N1/N2 e manutenção/padronização de ambientes de TI em múltiplos clientes."
+            date: "Mai 2026 – Atual",
+            statusType: "current",
+            statusLabel: "ATUAL",
+            tag: "QA DE ERP & INFRA MSP",
+            role: "Estagiário de QA & Infraestrutura — Ephex Tecnologia",
+            desc: "Validação de regras de negócio, testes funcionais e mapeamento de bugs em sistema ERP, além de administração de Firewall, redes corporativas e suporte N1/N2 multi-clientes."
           },
           {
-            date: "Março de 2026 – Maio de 2026",
+            date: "Mar 2026 – Mai 2026",
+            statusType: "past",
+            statusLabel: "ENCERRADO",
+            tag: "SUPORTE N1 & REDES",
             role: "Suporte Técnico Interno — Interfibras Telecomunicações",
-            desc: "Atuação como suporte técnico N1 em provedor de internet, realizando triagem, diagnóstico e resolução de incidentes relacionados à conectividade (Wi-Fi e rede cabeada). Responsável por identificar falhas em roteadores, interferências de sinal e problemas de configuração de rede, aplicando soluções rápidas e eficazes. Experiência com atendimento ao cliente, orientação técnica para usuários leigos e uso de ferramentas de acesso remoto para suporte. Abertura, registro e acompanhamento de chamados, além de escalonamento para níveis superiores quando necessário."
+            desc: "Diagnóstico de incidentes de conectividade, roteadores e redes em provedor de internet, com gestão de chamados, acesso remoto e escalonamento orientado a SLA."
           },
           {
-            date: "Abril de 2025 – Dezembro de 2025",
+            date: "Abr 2025 – Dez 2025",
+            statusType: "past",
+            statusLabel: "ENCERRADO",
+            tag: "DADOS & PROCESSOS",
             role: "Estagiário — Prefeitura Municipal de Rondonópolis",
-            desc: "Desenvolvimento e manutenção de planilhas para controle administrativo, incluindo captação e organização de dados; lançamento e atualização de informações relevantes ao setor, garantindo precisão e agilidade nos processos internos; confecção, organização e análise de documentos administrativos e suporte ao cliente, oferecendo atendimento eficaz e solucionando dúvidas operacionais."
+            desc: "Organização e controle de dados administrativos em planilhas, atualização de registros internos, análise documental e atendimento operacional ao público."
           },
           {
-            date: "Julho de 2025 – Julho de 2029 (Cursando)",
+            date: "Jul 2025 – Jul 2029",
+            statusType: "academic",
+            statusLabel: "FACULDADE • CURSANDO",
+            tag: "GRADUAÇÃO • CRA 7.71",
             role: "Bacharelado em Ciência da Computação — UNEMAT",
-            desc: "CRA 7.71/10.0 com nota máxima (10.0) em Algoritmos e Laboratório de Programação I e II, 9.7 em Gestão de Projetos de Software e 9.3 em Propriedade Intelectual. Organizador na VII SECOMP (80h) e coautor em projeto de extensão universitária (60h)."
+            desc: "Nota máxima (10.0) em Algoritmos e Lab. de Programação I e II, e 9.7 em Gestão de Projetos de Software. Organizador da VII SECOMP (80h) e coautor em projeto de extensão (60h)."
           }
         ]
       },
       contato: {
         label: "CONTATO",
-        title: "Vamos conversar sobre o seu projeto.",
+        title: "Vamos conversar sobre uma oportunidade ou projeto.",
         desc: "Escolha um horário direto na minha agenda ou, se preferir rapidez, envie uma mensagem pelo WhatsApp ou e-mail.",
         btnEmail: "ENVIAR E-MAIL",
+        btnCopyEmail: "Copiar E-mail",
+        copied: "E-mail copiado!",
         btnWa: "WhatsApp",
         calendarTitle: "Agendar reunião com Aaron",
         waText: "Olá Aaron! Vi seu portfólio e achei seu perfil Dev muito interessante. Vamos conversar?"
+      },
+      cmdk: {
+        placeholder: "Buscar seção, projeto ou ação...",
+        empty: "Nenhum comando encontrado.",
+        copiedToast: "E-mail copiado: aarongmn7@gmail.com"
+      },
+      recruiterModal: {
+        triggerBtn: "Resumo 30s (RH)",
+        badge: "MODO RECRUTADOR • 30 SEGUNDOS",
+        role: "Desenvolvedor Backend Júnior",
+        availability: "100% Remoto • Seg–Sex em horário comercial (FOCCO apenas aos sábados 14h–17h)",
+        stackLabel: "Stack Principal",
+        projectsLabel: "Top 3 Projetos Backend",
+        experienceLabel: "Vivência Real",
+        experienceText: "QA de ERP + Infra/Firewall (Ephex Tecnologia) • Liderança IA & Code Review (FOCCO/UNEMAT) • Ciência da Computação UNEMAT (CRA 7.71).",
+        scheduleBtn: "Agendar Call"
       },
       certificados: {
         backBtn: "← Voltar para o Portfólio",
@@ -288,13 +374,15 @@ const resources = {
         contact: "Contact"
       },
       hero: {
-        title: "Product Builder <br/>& Software Engineer.",
-        description: "Specialist in building ecosystems with Node.js, React, TypeScript, and SQL database modeling. I translate complex business rules into scalable systems, combining technical rigor, clean architecture, and AI-assisted development to deliver end-to-end applications.",
+        liveRemote: "100% Remote (Mon–Fri)",
+        termPlaceholder: "type a command (e.g. help, curl /health, stack)...",
+        title: "Backend Engineer <br/>& API Architecture.",
+        description: "Backend Developer focused on Node.js, Python (FastAPI), TypeScript, and relational modeling in PostgreSQL. I translate critical business rules into resilient APIs, queues/DLQ, and scalable systems, combining QA rigor, Docker, and AI-assisted development — with React as an end-to-end complement.",
         btnSolutions: "View Solutions",
         btnContact: "Contact Me",
         metrics: {
-          m1Title: "Full Stack",
-          m1Desc: "Node, React, TS & SQL",
+          m1Title: "Backend & APIs",
+          m1Desc: "Node.js, Python, TS & PostgreSQL",
           m2Title: "AI & Automation",
           m2Desc: "LLM Pipelines & Agents",
           m3Title: "QA & Infra",
@@ -321,12 +409,12 @@ const resources = {
         ]
       },
       sobre: {
-        subtitle: "Full Stack Developer | Node.js, React, TypeScript & PostgreSQL",
-        status: "Available for projects & remote roles",
+        subtitle: "Junior Backend Developer | Node.js, Python, TypeScript & PostgreSQL",
+        status: "Available 100% Remote (Mon–Fri) • Junior Backend",
         title: "Who am I?",
-        p1: "Operating at the intersection of software engineering and quality assurance. The cleanest code in the world loses its value if the business rule doesn't work. With this mindset, I build and evaluate applications, applying my technical foundation in the JavaScript ecosystem (Node.js, React, and TypeScript) to develop Fullstack systems from scratch with a focus on scalability and performance.",
+        p1: "Operating at the intersection of backend software engineering and quality assurance. The cleanest code in the world loses its value if the business rule fails. With this mindset, I build resilient APIs and systems from scratch using Node.js, Python (FastAPI), TypeScript, and PostgreSQL — integrating React whenever end-to-end delivery is needed.",
         p2: "In my daily work with Software Quality Assurance (QA) and support, I directly handle failure mapping, test execution, and business rule validation in complex ERP systems. This experience trained me to anticipate bugs before they hit production and maintain a highly critical eye on application architecture.",
-        p3: "Core Stack — Front-end & Languages: JavaScript, TypeScript, React | Back-end & Data: Node.js, REST APIs, SQL (PostgreSQL) | Infra & QA: Docker, Git/GitHub, Functional Testing, Bug Mapping & Networking/Firewall."
+        p3: "Core Stack — Back-end & Data: Node.js, Python (FastAPI), TypeScript, REST APIs, PostgreSQL & SQL | Infra & QA: Docker, Git/GitHub, Automated/Functional Testing, ERP QA & Networking/Firewall | Front-end (Complement): React & JavaScript."
       },
       habilidades: {
         badge: "STACK & ENGINEERING",
@@ -337,6 +425,54 @@ const resources = {
         track2Label: "AI, INFRASTRUCTURE, QA & NETWORKING",
         footer: "Open to adopting new languages, frameworks, and tools tailored to strategic project requirements."
       },
+      pilares: {
+        badge: "ARCHITECTURE & RIGOR",
+        title: "How I think Backend.",
+        subtitle: "Engineering principles I apply to APIs, databases, and critical integrations.",
+        simRunning: "Running...",
+        simReplay: "Run again",
+        items: [
+          {
+            icon: "fas fa-database",
+            title: "ACID & Concurrency",
+            desc: "Monetary values stored in integer BIGINT cents, ordered row locking (SELECT FOR UPDATE) against deadlocks, and Idempotency-Key enforcement.",
+            tags: ["BIGINT", "SELECT FOR UPDATE", "Idempotency-Key"],
+            simLabel: "Test Idempotency",
+            simSteps: [
+              { text: "POST /transfers [Key: tx_981a] → ordered lock (id 12, 45)", tone: "info" },
+              { text: "201 Created • Atomic Debit/Credit (-$150.00 in BIGINT)", tone: "ok" },
+              { text: "RETRY POST /transfers [Key: tx_981a] (duplicate)", tone: "warn" },
+              { text: "200 Replayed • Idempotent cache returned (0 duplicates)", tone: "ok" }
+            ]
+          },
+          {
+            icon: "fas fa-shield-alt",
+            title: "Resilience & Queues",
+            desc: "Preventive failure retention in Dead-Letter Queues (DLQ), HMAC-SHA256 signed webhooks, real-time SSE telemetry, and backoff retries.",
+            tags: ["DLQ", "HMAC-SHA256", "SSE"],
+            simLabel: "Simulate ERP Failure",
+            simSteps: [
+              { text: "POST /webhook/erp [HMAC-SHA256 ✓] → sending batch #402", tone: "info" },
+              { text: "503 Service Unavailable • Target ERP unreachable", tone: "err" },
+              { text: "DLQ: event retained with exponential backoff (retry 2/3)", tone: "warn" },
+              { text: "200 Reconciled • Batch processed + SSE alert emitted", tone: "ok" }
+            ]
+          },
+          {
+            icon: "fas fa-vial",
+            title: "QA & Production",
+            desc: "Strict boundary validation (Zod/Pydantic), reproducible Docker containers, edge-case automated tests, and SLA-driven observability.",
+            tags: ["Docker", "Zod / Pydantic", "SLA"],
+            simLabel: "Test Edge Case (422)",
+            simSteps: [
+              { text: "POST /assets { amount: -50, serial: '' }", tone: "info" },
+              { text: "Zod/Pydantic: blocked at boundary before hitting PostgreSQL", tone: "warn" },
+              { text: "422 Unprocessable Entity • 0 database rows affected", tone: "ok" },
+              { text: "JSON log recorded with X-Request-ID • SLA intact", tone: "ok" }
+            ]
+          }
+        ]
+      },
       projetos: {
         badge: "PRODUCTION & ENGINEERING",
         title: "Featured Systems",
@@ -346,20 +482,6 @@ const resources = {
         liveDemoBtn: "Live Demo ↗",
         repoBtn: "View on GitHub ↗",
         stories: [
-          {
-            id: "radar-vagas",
-            badge: "TECH JOURNAL // ZERO-DEP",
-            status: "DAILY 09:00 BRT",
-            indicatorColor: "#10b981",
-            title: "Tech Remote Jobs Radar",
-            tagline: "Automated daily gazette of 100% remote jobs with multi-source harvesting and algorithmic scoring.",
-            printSrc: "/radar-vagas.png",
-            printAlt: "Screenshot of the Tech Remote Jobs Radar interface",
-            urlPill: "radar.aaron.dev.br",
-            techs: ["nodejs", "javascript", "git"],
-            demoLink: "https://radar.aaron.dev.br/",
-            codeLink: "https://github.com/aarongmn7/radarvagas"
-          },
           {
             id: "payledger-api",
             badge: "FINTECH BACKEND // PYTHON & FASTAPI",
@@ -373,6 +495,20 @@ const resources = {
             techs: ["python", "postgresql", "docker", "git"],
             demoLink: "",
             codeLink: "https://github.com/aarongmn7/payledger-api"
+          },
+          {
+            id: "nexus-erp-bridge",
+            badge: "ENTERPRISE INTEGRATION // SSE & DLQ",
+            status: "ZERO-TOLERANCE AUDIT",
+            indicatorColor: "#ef4444",
+            title: "Nexus Bridge: ERP Reconciliation & DLQ",
+            tagline: "Enterprise ERP integration and financial reconciliation mesh (TOTVS, SAP, Sankhya, Omie) with preventive Dead-Letter Queue anomaly retention and real-time SSE telemetry.",
+            printSrc: "/nexus.png",
+            printAlt: "Screenshot of Nexus Bridge financial reconciliation mesh and DLQ resolution drawer",
+            urlPill: "github.com/aarongmn7/nexus-erp-bridge",
+            techs: ["react", "nodejs", "postgresql", "vite"],
+            demoLink: "",
+            codeLink: "https://github.com/aarongmn7/nexus-erp-bridge"
           },
           {
             id: "axon-workflow-engine",
@@ -389,18 +525,18 @@ const resources = {
             codeLink: "https://github.com/aarongmn7/axon-workflow-engine"
           },
           {
-            id: "agendaflow-saas",
-            badge: "MULTI-TENANT SAAS // LARAVEL & LIVEWIRE",
-            status: "ATOMIC BOOKING LOCK",
-            indicatorColor: "#38bdf8",
-            title: "AgendaFlow: Multi-Tenant Booking SaaS",
-            tagline: "Multi-tenant SaaS platform with automatic Global Scope data isolation (BelongsToTenant), subscription plan quota enforcement, and atomic lockForUpdate booking engine.",
-            printSrc: "/agendaflow.png",
-            printAlt: "Screenshot of AgendaFlow SaaS multi-tenant dashboard and atomic bookings",
-            urlPill: "github.com/aarongmn7/agendaflow-saas",
-            techs: ["tailwind", "vite", "git"],
-            demoLink: "",
-            codeLink: "https://github.com/aarongmn7/agendaflow-saas"
+            id: "radar-vagas",
+            badge: "TECH JOURNAL // ZERO-DEP",
+            status: "DAILY 09:00 BRT",
+            indicatorColor: "#10b981",
+            title: "Tech Remote Jobs Radar",
+            tagline: "Automated daily gazette of 100% remote jobs with multi-source harvesting and algorithmic scoring.",
+            printSrc: "/radar-vagas.png",
+            printAlt: "Screenshot of the Tech Remote Jobs Radar interface",
+            urlPill: "radar.aaron.dev.br",
+            techs: ["nodejs", "javascript", "git"],
+            demoLink: "https://radar.aaron.dev.br/",
+            codeLink: "https://github.com/aarongmn7/radarvagas"
           },
           {
             id: "field-telemetry-pwa",
@@ -417,59 +553,95 @@ const resources = {
             codeLink: "https://github.com/aarongmn7/field-telemetry-pwa"
           },
           {
-            id: "nexus-erp-bridge",
-            badge: "ENTERPRISE INTEGRATION // SSE & DLQ",
-            status: "ZERO-TOLERANCE AUDIT",
-            indicatorColor: "#ef4444",
-            title: "Nexus Bridge: ERP Reconciliation & DLQ",
-            tagline: "Enterprise ERP integration and financial reconciliation mesh (TOTVS, SAP, Sankhya, Omie) with preventive Dead-Letter Queue anomaly retention and real-time SSE telemetry.",
-            printSrc: "/nexus.png",
-            printAlt: "Screenshot of Nexus Bridge financial reconciliation mesh and DLQ resolution drawer",
-            urlPill: "github.com/aarongmn7/nexus-erp-bridge",
-            techs: ["react", "nodejs", "postgresql", "vite"],
+            id: "mini-erp-gestao-ativos",
+            badge: "ERP BACKEND // NODE.JS, ZOD & SQL",
+            status: "ASSET MANAGEMENT // RBAC",
+            indicatorColor: "#38bdf8",
+            title: "Mini-ERP: IT Asset & Inventory Management",
+            tagline: "IT asset management system featuring a Node.js/Express REST API, strict Zod schema validation, SQL/Knex queries, asset lifecycle tracking, and operational dashboard.",
+            printSrc: "/mini-erp.png",
+            printAlt: "Screenshot of the Mini-ERP IT asset management dashboard",
+            urlPill: "github.com/aarongmn7/mini-erp-gestao-ativos",
+            techs: ["nodejs", "express", "postgresql", "react"],
             demoLink: "",
-            codeLink: "https://github.com/aarongmn7/nexus-erp-bridge"
+            codeLink: "https://github.com/aarongmn7/mini-erp-gestao-ativos"
           }
         ]
       },
       trajetoria: {
         title: "Professional & Academic Trajectory",
+        hint: "Interactive wheel — click cards or arrows to spin",
+        pause: "Pause rotation",
+        play: "Resume rotation",
         items: [
           {
-            date: "October 2026 – Present",
-            role: "AI & Software Development Project Fellow (FOCCO Program) — UNEMAT",
-            desc: "Serving as Project Fellow in the FOCCO Program at UNEMAT, leading the interdisciplinary project 'From Text to Code with AI'. • Planning and conducting hands-on workshops in AI-assisted software development, Pair Programming, and collective Code Review. • Integrating Computer Science and Literature students for prompt engineering, technical documentation structuring, and building technological solutions for teaching, research, and extension. • Tracking technical evolution metrics, conflict mediation, progress reporting, and scientific production for the FOCCO-UNEMAT Seminar."
+            date: "Oct 2026 – Present",
+            statusType: "current",
+            statusLabel: "CURRENT",
+            tag: "LEADERSHIP & AI • SAT 2–5 PM",
+            role: "AI & Dev Project Fellow (FOCCO) — UNEMAT",
+            desc: "Leading 'From Text to Code with AI' on Saturdays (Mon–Fri 100% available). Running Pair Programming, Code Review, and prompt engineering with a multidisciplinary team."
           },
           {
             date: "May 2026 – Present",
-            role: "Intern — Ephex Tecnologia",
-            desc: "Hybrid role in Software Quality Assurance (QA) for an ERP system and IT Support & Multi-Client Infrastructure (MSP). • Execution of manual functional tests, business rule validation, and bug identification, mapping, and documentation for the development team. • Firewall administration, corporate networking, N1/N2 technical support, and IT environment maintenance/standardization across multiple clients."
+            statusType: "current",
+            statusLabel: "CURRENT",
+            tag: "ERP QA & MSP INFRA",
+            role: "QA & Infrastructure Intern — Ephex Tecnologia",
+            desc: "Business rule validation, functional testing, and bug mapping on an ERP system, plus Firewall administration, corporate networking, and multi-client N1/N2 IT support."
           },
           {
-            date: "March 2026 – May 2026",
+            date: "Mar 2026 – May 2026",
+            statusType: "past",
+            statusLabel: "PAST",
+            tag: "TIER 1 SUPPORT & NETWORKS",
             role: "Internal Technical Support — Interfibras Telecomunicações",
-            desc: "Tier 1 technical support at an ISP, performing triage, diagnostics, and resolution of connectivity incidents (Wi-Fi and wired networks). Responsible for identifying router failures, signal interference, and network configuration issues, applying fast and effective solutions. Experienced in customer service, technical guidance for non-technical users, remote support tools, ticket management, and SLA escalation."
+            desc: "Connectivity, router, and network incident diagnostics at an ISP, handling ticket triage, remote troubleshooting, and SLA-driven escalation."
           },
           {
-            date: "April 2025 – December 2025",
+            date: "Apr 2025 – Dec 2025",
+            statusType: "past",
+            statusLabel: "PAST",
+            tag: "DATA & OPERATIONS",
             role: "Intern — Municipality of Rondonópolis",
-            desc: "Development and maintenance of spreadsheets for administrative control, including data collection and organization; entry and updating of sector records ensuring accuracy and agility in internal processes; preparation, organization, and analysis of administrative documents and customer support, providing effective assistance and resolving operational questions."
+            desc: "Administrative data organization and tracking in spreadsheets, internal record updates, document analysis, and operational support."
           },
           {
-            date: "July 2025 – July 2029 (In Progress)",
+            date: "Jul 2025 – Jul 2029",
+            statusType: "academic",
+            statusLabel: "UNIVERSITY • IN PROGRESS",
+            tag: "B.SC. DEGREE • GPA 7.71",
             role: "B.Sc. in Computer Science — UNEMAT",
-            desc: "GPA 7.71/10.0 with top grades (10.0) in Algorithms & Programming Lab I and II, 9.7 in Software Project Management, and 9.3 in Intellectual Property & Data Protection. Organizer at VII SECOMP (80h) and co-author in a Mobile Hardware Extension Project (60h)."
+            desc: "Top grades (10.0) in Algorithms & Programming Lab I and II, and 9.7 in Software Project Management. Organizer at VII SECOMP (80h) and co-author in an extension project (60h)."
           }
         ]
       },
       contato: {
         label: "CONTACT",
-        title: "Let's talk about your project.",
+        title: "Let's talk about an opportunity or project.",
         desc: "Pick a time slot directly on my calendar or, if you prefer a quick chat, send me a direct message via WhatsApp or email.",
         btnEmail: "SEND EMAIL",
+        btnCopyEmail: "Copy Email",
+        copied: "Email copied!",
         btnWa: "WhatsApp",
         calendarTitle: "Schedule a meeting with Aaron",
         waText: "Hi Aaron! I saw your portfolio and found your developer profile very interesting. Let's talk?"
+      },
+      cmdk: {
+        placeholder: "Search section, project, or action...",
+        empty: "No commands found.",
+        copiedToast: "Email copied: aarongmn7@gmail.com"
+      },
+      recruiterModal: {
+        triggerBtn: "30s Summary (HR)",
+        badge: "RECRUITER MODE • 30 SECONDS",
+        role: "Junior Backend Developer",
+        availability: "100% Remote • Mon–Fri business hours (FOCCO only on Saturdays 2–5 PM BRT)",
+        stackLabel: "Core Stack",
+        projectsLabel: "Top 3 Backend Projects",
+        experienceLabel: "Real-World Experience",
+        experienceText: "ERP QA + Infra/Firewall (Ephex Tecnologia) • AI Leadership & Code Review (FOCCO/UNEMAT) • B.Sc. Computer Science UNEMAT (GPA 7.71).",
+        scheduleBtn: "Schedule Call"
       },
       certificados: {
         backBtn: "← Back to Portfolio",

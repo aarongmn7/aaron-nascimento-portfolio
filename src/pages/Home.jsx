@@ -3,13 +3,14 @@ import Header from '../components/Header';
 import Hero from '../components/Hero';
 import Sobre from '../components/Sobre';
 import Habilidades from '../components/Habilidades';
+import PilaresBackend from '../components/PilaresBackend';
 import Projetos from '../components/Projetos';
 import Trajetoria from '../components/Trajetoria';
 import Contato from '../components/Contato';
 import Footer from '../components/Footer';
 import SwarmLayer from '../components/SwarmLayer';
 
-function Home({ theme, toggleTheme }) {
+function Home({ theme, toggleTheme, onOpenCmdK }) {
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -31,11 +32,12 @@ function Home({ theme, toggleTheme }) {
 
   return (
     <>
-      <Header theme={theme} toggleTheme={toggleTheme} />
+      <Header theme={theme} toggleTheme={toggleTheme} onOpenCmdK={onOpenCmdK} />
       <main className="feed-container">
         <Hero />
         <Sobre />
         <Habilidades />
+        <PilaresBackend />
         <Projetos />
         <Trajetoria />
         <Contato />

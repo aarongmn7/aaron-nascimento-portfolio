@@ -1051,6 +1051,10 @@ export default function SwarmLayer() {
     const magCleanups = magEls.map((el) => {
       el.classList.add('mag');
       const onMove = (e) => {
+        if (el.dataset.tiltLocked === 'true' || e.target.closest('.terminal-chips, .terminal-prompt-form')) {
+          el.style.transform = '';
+          return;
+        }
         const r = el.getBoundingClientRect();
         const dx = (e.clientX - r.left - r.width / 2) * 0.25;
         const dy = (e.clientY - r.top - r.height / 2) * 0.3;
@@ -1074,6 +1078,10 @@ export default function SwarmLayer() {
     const tiltCleanups = tiltEls.map((el) => {
       el.classList.add('swarm-tilt-card');
       const onMove = (e) => {
+        if (el.dataset.tiltLocked === 'true' || e.target.closest('.terminal-chips, .terminal-prompt-form')) {
+          el.style.transform = '';
+          return;
+        }
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
